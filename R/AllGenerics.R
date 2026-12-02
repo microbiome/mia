@@ -288,7 +288,7 @@ setGeneric("getTop", signature = "x",
     function(
         x, top= 5L,
         method = c("mean", "sum", "median", "sd", "cv", "prevalence"),
-        assay.type = "counts", na.rm = TRUE, ...)
+        assay.type = "counts", na.rm = TRUE, sort = FALSE, ...)
     standardGeneric("getTop"))
 
 #' @rdname taxonomy-methods
