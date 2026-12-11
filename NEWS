@@ -244,4 +244,5 @@ Changes in version 1.21.x
 
 Changes in version 1.23.x
 + getTop: method = "prevalence" uses include.lowest = FALSE, the getPrevalence() default, so existing code can return different features. With the default detection = 0, every feature had prevalence 1 and the returned features were not the most prevalent ones; include.lowest = TRUE restores the previous counting. Passing sort or include.lowest no longer gives a duplicate-argument error (1.23.2, 2026-11-27)
++ getPERMANOVA, getRDA, getCCA: a one-sided formula (~ group) works; it gave "subscript out of bounds" or "object 'x' not found" (1.23.3, 2026-12-10)
 + getPERMANOVA: pairwise = TRUE runs pairwise PERMANOVA between the levels of the first variable, with p-values adjusted across pairs (2026-11-22)

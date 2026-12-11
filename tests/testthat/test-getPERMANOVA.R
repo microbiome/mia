@@ -369,3 +369,23 @@ test_that("pairwise PERMANOVA on UniFrac equals tests on subsets (#851)", {
     expect_equal(res$R2, ref["R2", ])
     expect_equal(res$F, ref["F", ])
 })
+
+test_that("getPERMANOVA takes a one-sided formula", {
+    set.seed(1)
+    ref <- getPERMANOVA(tse, assay.type = "relabundance",
+        formula = x ~ SampleType, permutations = 99, test.homogeneity = FALSE)
+    set.seed(1)
+    res <- getPERMANOVA(tse, assay.type = "relabundance",
+        formula = ~ SampleType, permutations = 99, test.homogeneity = FALSE)
+    expect_equal(res, ref)
+    # Pre-calculated dissimilarity with a covariate table
+    d <- getDissimilarity(tse, assay.type = "relabundance", method = "bray")
+    df <- data.frame(SampleType = tse$SampleType)
+    set.seed(1)
+    ref <- getPERMANOVA(d, formula = x ~ SampleType, data = df,
+        permutations = 99, test.homogeneity = FALSE)
+    set.seed(1)
+    res <- getPERMANOVA(d, formula = ~ SampleType, data = df,
+        permutations = 99, test.homogeneity = FALSE)
+    expect_equal(res, ref)
+})
