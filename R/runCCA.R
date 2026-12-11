@@ -473,7 +473,7 @@ setMethod("addRDA", "SingleCellExperiment",
 .get_variables_based_on_formula <- function(x, formula){
     # If user specified "all" covariates, give error. User should use col.var
     # to do that.
-    if( identical(formula[[3]], as.name(".")) ){
+    if( identical(formula[[length(formula)]], as.name(".")) ){
         stop("To incorporate all variables from colData(x) with 'x~.', use ",
             "'col.var' and leave 'formula' unspecified.", call. = FALSE)
     }
@@ -487,6 +487,16 @@ setMethod("addRDA", "SingleCellExperiment",
     # Get the variables from colData
     df <- colData(x)[, terms, drop = FALSE]
     return(df)
+}
+
+# This function makes the left hand side of the formula point to the abundance
+# matrix or distance matrix x. A one-sided formula (~ group) gets one; the right
+# hand side is kept as given.
+.formula_on_data <- function(formula, x){
+    env <- list2env(list(x = x), parent = environment(formula))
+    formula <- eval(call("~", as.name("x"), formula[[length(formula)]]))
+    environment(formula) <- env
+    return(formula)
 }
 
 # This function performs dbRDA or CCA. It returns side scores with other
@@ -520,9 +530,7 @@ setMethod("addRDA", "SingleCellExperiment",
             " to remove samples with missing values.", call. = FALSE)
     }
     # Ensure that the left hand side of the formula points to abundance matrix
-    formula[[2]] <- as.name("x")
-    environment(formula) <- list2env(
-        list(x = x), parent = environment(formula))
+    formula <- .formula_on_data(formula, x)
 
     # Initialize an argument list with common arguments
     args <- c(

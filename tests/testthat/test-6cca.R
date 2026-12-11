@@ -159,3 +159,17 @@ test_that("CCA", {
     expect_equal(res, ref, check.attributes = FALSE)
 })
 
+
+test_that("getRDA and getCCA take a one-sided formula", {
+    skip_if_not(requireNamespace("vegan", quietly = TRUE))
+    data(dune, dune.env, package = "vegan")
+    sce <- SingleCellExperiment(assays = list(counts = t(dune)),
+                               colData = DataFrame(dune.env))
+    for( FUN in list(getRDA, getCCA) ){
+        ref <- FUN(sce, assay.type = "counts", test.signif = FALSE,
+            formula = x ~ Condition(Management) + A1)
+        res <- FUN(sce, assay.type = "counts", test.signif = FALSE,
+            formula = ~ Condition(Management) + A1)
+        expect_equal(attr(res, "obj")$CCA, attr(ref, "obj")$CCA)
+    }
+})
