@@ -283,9 +283,7 @@ setMethod("addPERMANOVA", "SummarizedExperiment",
     }
     # This next step ensures that the formula points correctly to abundance
     # table or distance matrix
-    formula[[2]] <- as.name("x")
-    environment(formula) <- list2env(
-        list(x = x), parent = environment(formula))
+    formula <- .formula_on_data(formula, x)
     # Calculate PERMANOVA
     res <- adonis2(
         formula = formula, data = data, by = by, na.action = na.action, ...)
