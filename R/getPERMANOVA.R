@@ -341,7 +341,8 @@ setMethod("addPERMANOVA", "SummarizedExperiment",
         x, formula, data, method, test.homogeneity, p.adj.method, ...){
     x <- as.matrix(x)
     data <- data.frame(data, check.names = FALSE)
-    var <- all.vars(formula[[3]])[1L]
+    # The right-hand side is the last element, with or without a left-hand side
+    var <- all.vars(formula[[length(formula)]])[1L]
     group <- data[[var]]
     if( !(is.factor(group) || is.character(group) || is.logical(group)) ||
             nlevels(factor(group)) < 2L ){

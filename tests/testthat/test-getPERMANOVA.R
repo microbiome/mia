@@ -388,4 +388,15 @@ test_that("getPERMANOVA takes a one-sided formula", {
     res <- getPERMANOVA(d, formula = ~ SampleType, data = df,
         permutations = 99, test.homogeneity = FALSE)
     expect_equal(res, ref)
+    # Pairwise PERMANOVA
+    tse <- tse[, tse$SampleType %in% c("Feces", "Skin", "Soil")]
+    set.seed(1)
+    ref <- getPERMANOVA(tse, assay.type = "relabundance",
+        formula = x ~ SampleType, pairwise = TRUE, permutations = 99,
+        test.homogeneity = FALSE)
+    set.seed(1)
+    res <- getPERMANOVA(tse, assay.type = "relabundance",
+        formula = ~ SampleType, pairwise = TRUE, permutations = 99,
+        test.homogeneity = FALSE)
+    expect_equal(res, ref)
 })
