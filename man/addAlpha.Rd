@@ -302,9 +302,14 @@ Spellerberg and Fedor (2003).
 \item 'evar': Smith and Wilson’s Evar index (Smith & Wilson 1996).
 \item 'phylo_pielou': Phylogenetic Pielou's evenness, the ratio of the
 logarithms of the phylogenetic Hill numbers of order 1 and 0 (Chao et al.
-2010): (H/T)/ln(PD/T), where H is Allen's phylogenetic entropy, and PD
-and T are the total and the abundance-weighted branch length below the
-most recent common ancestor of the sample's features. Branches above it
+2010):
+\deqn{J = \frac{H/T}{\ln(PD/T)}}{J = (H/T)/ln(PD/T)}
+where \eqn{H = -\sum_i L_i a_i \ln a_i}{H = -sum_i L_i a_i ln(a_i)} is
+Allen's phylogenetic entropy, \eqn{PD = \sum_i L_i}{PD = sum_i L_i} and
+\eqn{T = \sum_i L_i a_i}{T = sum_i L_i a_i}; \eqn{L_i} is the length of
+branch \eqn{i}, \eqn{a_i} the relative abundance below it, and the sums
+run over the branches below the most recent common ancestor of the
+sample's features. Branches above it
 and absent features do not affect the value. On a star tree with
 equal branch lengths it equals 'pielou'. It is NA when the sample has
 only one lineage. Using this index requires a tree.
