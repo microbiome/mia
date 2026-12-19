@@ -95,7 +95,7 @@ NULL
 setMethod("isContaminant", signature = c(seqtab = "SummarizedExperiment"),
     function(
         seqtab,
-        assay.type = assay_name, assay_name = "counts",
+        assay.type = "counts",
         concentration = NULL,
         control = NULL,
         batch = NULL,
@@ -144,7 +144,7 @@ setMethod("isContaminant", signature = c(seqtab = "SummarizedExperiment"),
 setMethod("isNotContaminant", signature = c(seqtab = "SummarizedExperiment"),
     function(
         seqtab,
-        assay.type = assay_name, assay_name = "counts",
+        assay.type = "counts",
         control = NULL,
         threshold = 0.5,
         normalize = TRUE,
