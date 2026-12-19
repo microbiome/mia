@@ -130,9 +130,6 @@ NULL
         x, FUN = getDissimilarity, nmds.fun = c("isoMDS","monoMDS"),
         ncomponents = 2, ntop = 500, subset.row = NULL, scale = FALSE,
         transposed = FALSE, keep.dist = FALSE, ...){
-    .check_defunct_args(...names(), c(
-        "keep_dist", "nmdsFUN", "subset_row", "n_dimred", "assay_name",
-        "exprs_values"))
     nmds.fun <- match.arg(nmds.fun)
     nmdsArgs <- .get_nmds_args(nmds.fun, ...)
     if(!transposed) {

@@ -79,7 +79,6 @@ setMethod("getDominant", signature = c(x = "SummarizedExperiment"),
     function(x, assay.type = "counts", group = NULL, other.name = "Other",
             n = NULL, complete = TRUE, ...){
         # Input check
-        .check_defunct_args(...names(), c("assay_name", "rank"))
         # Check assay.type
         .check_assay_present(assay.type, x)
         # group check

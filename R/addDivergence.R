@@ -104,7 +104,6 @@ setMethod("getDivergence", signature = c(x="SummarizedExperiment"),
         x, assay.type = "counts", reference = "median", method = "bray",
         FUN = getDissimilarity, ...){
         ################### Input check ###############
-        .check_defunct_args(...names(), "assay_name")
         # Get altExp if user has specified
         x <- .check_and_get_altExp(x, ...)
         # Check assay.type

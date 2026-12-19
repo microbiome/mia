@@ -201,7 +201,6 @@ splitByRanks <- function(x, ...){
 setMethod("unsplitByRanks", signature = c(x = "SingleCellExperiment"),
     function(x, ranks = taxonomyRanks(x), keep.dimred = FALSE, ...){
         # input check
-        .check_defunct_args(...names(), "keep_reducedDims")
         if(!.is_a_bool(keep.dimred)){
             stop("'keep.dimred' must be TRUE or FALSE.", call. = FALSE)
         }

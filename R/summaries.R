@@ -127,7 +127,6 @@ setMethod("getTop", signature = c(x = "SummarizedExperiment"),
         method = c("mean", "sum", "median", "sd", "cv", "prevalence"),
         assay.type = "counts", na.rm = TRUE, sort = FALSE, ...){
         # input check
-        .check_defunct_args(...names(), "assay_name")
         method <- match.arg(
             method, c("mean","sum","median","sd","cv","prevalence"))
         # Optionally agglomerate data

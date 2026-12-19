@@ -239,8 +239,6 @@ setMethod("getCCA", "SummarizedExperiment",
         x, formula = NULL, col.var = NULL, test.signif = TRUE,
         assay.type = "counts", ...){
         ############################# Input check ##############################
-        .check_defunct_args(
-            ...names(), c("variables", "assay_name", "exprs_values"))
         if( !(is.null(formula) || is(formula, "formula")) ){
             stop("'formula' must be formula or NULL.", call. = FALSE)
         }
@@ -354,8 +352,6 @@ setMethod("getRDA", "SummarizedExperiment",
         x, formula = NULL, col.var = NULL, test.signif = TRUE,
         assay.type = NULL, dis.name = NULL, ...){
         ############################# Input check ##############################
-        .check_defunct_args(
-            ...names(), c("variables", "assay_name", "exprs_values"))
         if( !(is.null(formula) || is(formula, "formula")) ){
             stop("'formula' must be formula or NULL.", call. = FALSE)
         }

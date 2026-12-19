@@ -224,7 +224,6 @@ setMethod("getCluster", signature = c(x = "SingleCellExperiment"),
 #' @importFrom bluster clusterRows
 setMethod("getCluster", signature = c(x = "ANY"),
     function(x, BLUSPARAM, by = "rows", full = FALSE, ...){
-        .check_defunct_args(...names(), c("assay_name", "MARGIN"))
         .require_package("bluster")
         if( !is.matrix(x) ){
             stop("'x' must be a matrix.", call. = FALSE)

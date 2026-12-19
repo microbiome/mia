@@ -30,10 +30,6 @@ test_that("transformAssay input checks", {
     expect_error(
         transformAssay(se, method = "alr", reference = c(1, 2)),
         "'reference' must be a single value")
-    # Defunct argument
-    expect_error(
-        transformAssay(se, method = "pa", assay_name = "counts"),
-        "'assay_name' is defunct. Use 'assay.type' instead.")
 })
 
 test_that("transformAssay adds assay and keeps the input intact", {

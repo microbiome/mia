@@ -259,8 +259,6 @@ setMethod(
     "agglomerateByRank", signature = c(x = "TreeSummarizedExperiment"),
     function(x, rank = taxonomyRanks(x)[1], update.tree = FALSE, ...){
         # Input check
-        .check_defunct_args(
-            ...names(), c("agglomerateTree", "agglomerate.tree"))
         if(!.is_a_bool(update.tree)){
             stop("'update.tree' must be TRUE or FALSE.", call. = FALSE)
         }
@@ -279,7 +277,6 @@ setMethod(
     function(x, rank = taxonomyRanks(x)[1], altexp = NULL, altexp.rm = TRUE,
         ...){
         # Input check
-        .check_defunct_args(...names(), "strip_altexp")
         if(!.is_a_bool(altexp.rm)){
             stop("'altexp.rm' must be TRUE or FALSE.", call. = FALSE)
         }
@@ -384,7 +381,6 @@ setMethod("agglomerateByRank", signature = c(x = "SummarizedExperiment"),
 setMethod("agglomerateByVariable",
     signature = c(x = "TreeSummarizedExperiment"),
     function(x, by, group, update.tree = FALSE, ...){
-        .check_defunct_args(...names(), c("f", "mergeTree"))
         # Check by
         by <- .check_MARGIN(by)
         # Get function based on by
@@ -400,7 +396,6 @@ setMethod("agglomerateByVariable",
 #' @export
 setMethod("agglomerateByVariable", signature = c(x = "SummarizedExperiment"),
     function(x, by, group, ...){
-        .check_defunct_args(...names(), "f")
         # Check by
         by <- .check_MARGIN(by)
         # Agglomerate the data

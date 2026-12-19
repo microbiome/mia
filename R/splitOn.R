@@ -236,7 +236,6 @@ NULL
 #' @export
 setMethod("splitOn", signature = c(x = "SummarizedExperiment"),
     function(x, group = NULL, ...){
-        .check_defunct_args(...names(), "f")
         # Get arguments
         args <- .norm_args_for_split_by(x, group = group, ...)
         # Split data
@@ -248,7 +247,6 @@ setMethod("splitOn", signature = c(x = "SummarizedExperiment"),
 #' @export
 setMethod("splitOn", signature = c(x = "SingleCellExperiment"),
     function(x, group = NULL, ...){
-        .check_defunct_args(...names(), "f")
         # Get arguments
         args <- .norm_args_for_split_by(x, group = group, ...)
         # Should alternative experiment be removed? --> yes
@@ -408,7 +406,6 @@ setMethod("unsplitOn", signature = c(x = "SimpleList"),
 setMethod("unsplitOn", signature = c(x = "SingleCellExperiment"),
     function(x, altexp = names(altExps(x)), keep.dimred = FALSE, ...){
         # input check
-        .check_defunct_args(...names(), c("altExpNames", "keep_reducedDims"))
         if(!.is_a_bool(keep.dimred)){
             stop("'keep.dimred' must be TRUE or FALSE.", call. = FALSE)
         }

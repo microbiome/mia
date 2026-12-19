@@ -81,8 +81,6 @@ NULL
         x, y, ncomponents = 2, ntop = NULL, subset.row = NULL, scale = FALSE,
         transposed = FALSE, ...)
 {
-    .check_defunct_args(
-        ...names(), c("subset_row", "assay_name", "exprs_values", "tree_name"))
     .require_package("ade4")
     # input check
     # Check ncomponents

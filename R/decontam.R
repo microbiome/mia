@@ -104,7 +104,6 @@ setMethod("isContaminant", signature = c(seqtab = "SummarizedExperiment"),
         detailed = TRUE,
         ...){
         # input check
-        .check_defunct_args(...names(), "assay_name")
         .check_assay_present(assay.type, seqtab)
         if(!is.numeric(threshold) || length(threshold) != 1L){
             stop("'threshold' must be single numeric value.", call. = FALSE)
@@ -152,7 +151,6 @@ setMethod("isNotContaminant", signature = c(seqtab = "SummarizedExperiment"),
         detailed = TRUE,
         ...){
         # input check
-        .check_defunct_args(...names(), "assay_name")
         .check_assay_present(assay.type, seqtab)
         if(!is.numeric(threshold) || length(threshold) != 1L){
             stop("'threshold' must be single numeric value.", call. = FALSE)

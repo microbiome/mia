@@ -153,8 +153,6 @@ convertFromBIOM <- function(
         x, prefix.rm = FALSE, rank.from.prefix = FALSE, artifact.rm = FALSE,
         ...){
     # input check
-    .check_defunct_args(...names(), c(
-        "removeTaxaPrefixes", "rankFromPrefix", "remove.artifacts"))
     .require_package("biomformat")
     if(!is(x,"biom")){
         stop("'x' must be a 'biom' object", call. = FALSE)

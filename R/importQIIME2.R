@@ -85,9 +85,6 @@
 importQIIME2 <- function(
         assay.file, row.file = NULL, col.file = NULL, as.refseq = TRUE,
         refseq.file = NULL, tree.file = NULL, ...) {
-    .check_defunct_args(...names(), c(
-        "featureTableFile", "taxonomyTableFile", "sampleMetaFile",
-        "featureNamesAsRefSeq", "refSeqFile", "phyTreeFile"))
     .require_package("yaml")
     # input check
     if(!.is_non_empty_string(assay.file)){
@@ -203,7 +200,6 @@ importQIIME2 <- function(
 #' @importFrom ape read.tree
 #' @importFrom Biostrings readDNAStringSet
 importQZA <- function(file, temp.dir = tempdir(), ...) {
-    .check_defunct_args(...names(), "temp")
     if (!file.exists(file)) {
         stop(file, " does not exist", call. = FALSE)
     }

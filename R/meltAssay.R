@@ -82,9 +82,6 @@ setMethod("meltSE", signature = c(x = "SummarizedExperiment"),
         col.name = "SampleID",
         ...){
         # input check
-        .check_defunct_args(...names(), c(
-            "assay_name", "add_row_data", "add_col_data", "feature_name",
-            "sample_name"))
         .check_assay_present(assay.type, x)
         if( !.is_a_string(row.name) ){
             stop("'row.name' must be a single non-empty character value.",

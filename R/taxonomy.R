@@ -297,8 +297,6 @@ setMethod("getTaxonomyLabels", signature = c(x = "SummarizedExperiment"),
     function(x, empty.fields = c(NA, "", " ", "\t", "-", "_"),
             with.rank = FALSE, make.unique = TRUE, resolve.loops = FALSE, ...){
         # input check
-        .check_defunct_args(
-            ...names(), c("with_rank", "make_unique", "resolve_loops"))
         if(nrow(x) == 0L){
             stop("No data available in `x` ('x' has nrow(x) == 0L.)",
                 call. = FALSE)

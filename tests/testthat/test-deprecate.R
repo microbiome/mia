@@ -128,22 +128,9 @@ test_that("Defunct functions give an error naming the replacement", {
     expect_error(relabundance(tse) <- 1, class = "defunctError")
 })
 
-test_that("Defunct argument names give an error naming the new argument", {
+test_that("The new argument names give the same result as before", {
     data(GlobalPatterns, package = "mia")
     tse <- GlobalPatterns
-    expect_error(
-        getPrevalence(tse, assay_name = "counts"),
-        "'assay_name' is defunct. Use 'assay.type' instead.")
-    expect_error(
-        getPrevalent(tse, include_lowest = TRUE),
-        "'include_lowest' is defunct. Use 'include.lowest' instead.")
-    expect_error(
-        getDominant(tse, rank = "Genus"),
-        "'rank' is defunct. Use 'group' instead.")
-    expect_error(
-        agglomerateByVariable(tse, by = "rows", f = "Phylum"),
-        "'f' is defunct. Use 'group' instead.")
-    # The new names give the same result as before
     expect_equal(
         getPrevalence(tse, assay.type = "counts"),
         getPrevalence(assay(tse, "counts")))

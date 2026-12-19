@@ -80,8 +80,6 @@ NULL
 importMetaPhlAn <- function(file, col.data = NULL, tree.file = NULL, ...){
 
     ################################ Input check ###############################
-    .check_defunct_args(
-        ...names(), c("colData", "sample_meta", "phy_tree", "assay_name"))
     if(!.is_non_empty_string(file)){
         stop("'file' must be a single character value.",
             call. = FALSE)

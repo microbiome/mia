@@ -87,16 +87,6 @@
 #' bestModel@mixture$Weight
 NULL
 
-# Used by miaViz::plotDMNFit()
-.get_dmn_fit_FUN <- function(type){
-    type <- match.arg(type, c("laplace","AIC","BIC"))
-    fit_FUN <- switch(type,
-                        laplace = DirichletMultinomial::laplace,
-                        AIC = DirichletMultinomial::AIC,
-                        BIC = DirichletMultinomial::BIC)
-    fit_FUN
-}
-
 # Fits DMN models with k components to a samples x features matrix
 #' @importFrom BiocParallel SerialParam bplapply bpisup bpstart bpstop
 #'     getAutoBPPARAM setAutoBPPARAM

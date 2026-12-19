@@ -146,9 +146,6 @@ setMethod("mergeSEs", signature = c(x = "SimpleList", y = "missing"),
     function(x, y, assay.type = "counts", join = "full", missing.values = NA,
             collapse.cols = FALSE, collapse.rows = TRUE, ...){
         ################## Input check ##################
-        .check_defunct_args(...names(), c(
-            "assay_name", "missing_values", "collapse_samples",
-            "collapse_features"))
         x <- x |> as.list() |> unname()
         if( !all(vapply(x, is, logical(1L), "SummarizedExperiment")) ){
             stop("Input includes an object that is not ",

@@ -290,7 +290,6 @@ setMethod("getCrossAssociation", signature = c(x = "MultiAssayExperiment"),
         paired = FALSE,
         ...){
         #
-        .check_defunct_args(...names(), .cross_association_defunct_args)
         .get_experiment_cross_association(
             x,
             experiment1 = experiment1,
@@ -324,7 +323,6 @@ setMethod("getCrossAssociation", signature = c(x = "MultiAssayExperiment"),
 setMethod("getCrossAssociation", signature = "SummarizedExperiment",
     function(x, experiment2 = x, ...){
         ############################## INPUT CHECK #############################
-        .check_defunct_args(...names(), .cross_association_defunct_args)
         # If y is  SE or TreeSE object
         if( is(experiment2, "SummarizedExperiment") ){}
         # If y is  character specifying name of altExp,
@@ -381,12 +379,6 @@ setMethod("getCrossAssociation", signature = "SummarizedExperiment",
         return(res)
     }
 )
-
-# Defunct argument names of getCrossAssociation()
-.cross_association_defunct_args <- c(
-    "assay_name1", "assay_name2", "colData_variable1", "colData_variable2",
-    "MARGIN", "p_adj_method", "p_adj_threshold", "cor_threshold",
-    "filter_self_correlations", "test_significance", "show_warnings")
 
 ############################## MAIN FUNCTIONALITY ##############################
 # This function includes all the main functionality.

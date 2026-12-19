@@ -80,7 +80,6 @@ setMethod("rarefyAssay", signature = c(x = "SummarizedExperiment"),
             sample = min(colSums2(assay(x, assay.type))), replace = FALSE,
             name = "subsampled", ...){
         # Input check
-        .check_defunct_args(...names(), c("assay_name", "min_size"))
         # Check that assay name is correct and that assay is counts table.
         .check_assay_present(assay.type, x)
         if( any(assay(x, assay.type) %% 1 != 0 &

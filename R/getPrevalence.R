@@ -193,7 +193,6 @@ setMethod("getPrevalence", signature = c(x = "ANY"), function(
     x, detection = 0, include.lowest = FALSE, sort = FALSE, na.rm = TRUE,
     ...){
         # input check
-        .check_defunct_args(...names(), c("assay_name", "include_lowest"))
         if (!.is_numeric_string(detection)) {
             stop("'detection' must be a single numeric value or coercible to ",
                 "one.", call. = FALSE)

@@ -60,7 +60,6 @@ NULL
 setMethod("convertToPhyloseq", signature = c(x = "SummarizedExperiment"),
     function(x, assay.type = "counts", ...){
         # Input check
-        .check_defunct_args(...names(), c("assay_name", "tree_name"))
         .require_package("phyloseq")
         # Check that tse do not have zero rows
         if(!all(dim(x) > 0)){
