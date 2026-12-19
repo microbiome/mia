@@ -115,7 +115,8 @@ for discrete) (Default: \code{"kendall"})}
 Available formats are  'table' and 'matrix'.  (Default: \code{"table"})}
 
 \item{p.adj.method}{\code{Character scalar}. Specifies adjustment method of
-p-values. Passed to \code{p.adjust} function.
+p-values. Passed to \code{p.adjust} function. \code{"fdr"} is the
+Benjamini-Hochberg method, the same as \code{"BH"}.
 (Default: \code{"fdr"})}
 
 \item{p.adj.threshold}{\code{Numeric scalar}. From \code{0 to 1}, specifies
