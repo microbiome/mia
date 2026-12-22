@@ -75,7 +75,8 @@ assay used in calculation. (Default: \code{"counts"})}
 \item{assay_name}{Deprecated. Use \code{assay.type} instead.}
 
 \item{na.rm}{\code{Logical scalar}. Should NA values be omitted?
-(Default: \code{TRUE})}
+Enabled in functions \code{getUnique}, and \code{getTop}.
+(Default: \code{FALSE} in \code{getUnique}, \code{TRUE} in \code{getTop})}
 
 \item{sort}{\code{Logical scalar}. Specify whether to sort taxa in
 alphabetical order or not. Enabled in functions \code{getUnique}, and
