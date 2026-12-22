@@ -22,13 +22,11 @@
 #' alphabetical order or not. Enabled in functions \code{getUnique}, and
 #' \code{getTop}. (Default: \code{FALSE})
 #'
-#' @param ... Additional arguments passed, e.g., to getPrevalence:
-#'    \itemize{
-#'        \item \code{na.rm}: \code{Logical scalar}. Specify
-#'        whether to remove missing values or not. Enabled in functions
-#'        \code{getUnique}, and \code{getTop}.
-#'        (Default: \code{FALSE})
-#'    }
+#' @param na.rm \code{Logical scalar}. Should NA values be omitted?
+#' Enabled in functions \code{getUnique}, and \code{getTop}.
+#' (Default: \code{FALSE} in \code{getUnique}, \code{TRUE} in \code{getTop})
+#'
+#' @param ... Additional arguments passed, e.g., to getPrevalence.
 #'
 #' @details
 #' The \code{getTop} extracts the most \code{top} abundant \dQuote{FeatureID}s
@@ -156,7 +154,7 @@ setMethod("getTop", signature = c(x = "SummarizedExperiment"),
         }
         names <- head(names(taxs), n = top)
         # Remove NAs and sort if specified
-        names <- .remove_NAs_and_sort(names, sort = sort, ... )
+        names <- .remove_NAs_and_sort(names, sort = sort, na.rm = na.rm, ... )
         return(names)
     }
 )

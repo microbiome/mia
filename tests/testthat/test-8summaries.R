@@ -111,4 +111,14 @@ test_that("summaries", {
             5
         ))
     )
+    # getTop with na.rm removes NA names when na.rm = TRUE and keeps them
+    # when na.rm = FALSE
+    mat <- matrix(
+        c(10, 1, 5, 20, 2, 6, 30, 3, 7), nrow = 3, byrow = TRUE,
+        dimnames = list(c("A", NA, "C"), c("s1", "s2", "s3"))
+    )
+    se <- SummarizedExperiment(assays = list(counts = mat))
+    expect_identical(getTop(se, top = 3, na.rm = TRUE), c("C", "A"))
+    expect_identical(
+        getTop(se, top = 3, na.rm = FALSE), c("C", NA_character_, "A"))
 })
